@@ -1,0 +1,436 @@
+/* =========================================================================
+   Hugo's Taps — global styles
+   Mobile-first, full-screen, touch-locked toy for toddlers (~1-2 yrs).
+   ========================================================================= */
+
+/* ---- Reset & touch hardening ------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Kill text selection, callouts and the grey tap-flash on mobile. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  /* Prevent the whole page from scrolling / pull-to-refresh / rubber-banding. */
+  overflow: hidden;
+  position: fixed;
+  overscroll-behavior: none;
+  /* manipulation disables double-tap-to-zoom while keeping taps responsive. */
+  touch-action: manipulation;
+  font-family: "Baloo 2", "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+  background: #2b2d42;
+}
+
+/* The app fills the screen and respects the notch / home-bar safe areas. */
+#app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* dynamic viewport height — correct on mobile browsers */
+  overflow: hidden;
+}
+
+/* Each screen (home or a game) is an absolutely-positioned full-bleed layer. */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   Home screen
+   ========================================================================= */
+.home {
+  background: linear-gradient(160deg, #ffe66d 0%, #ff9f1c 100%);
+  padding: max(env(safe-area-inset-top), 16px) 16px
+           max(env(safe-area-inset-bottom), 16px) 16px;
+  gap: 12px;
+}
+
+.home__title {
+  text-align: center;
+  font-size: clamp(28px, 8vmin, 56px);
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+  letter-spacing: 1px;
+  padding: 8px 0;
+  flex: 0 0 auto;
+}
+
+/* Responsive tile grid: 2 columns on phones, auto-fits wider on tablets. */
+.home__grid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 3vmin, 22px);
+  align-content: center;
+}
+
+/* On tall/wide tablets allow a roomier 3-up layout. */
+@media (min-width: 720px) {
+  .home__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 28px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18), 0 12px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  min-height: 120px;
+  padding: 12px;
+}
+
+/* Pressed-down feedback for the chunky button look. */
+.tile:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tile__icon { font-size: clamp(40px, 12vmin, 84px); line-height: 1; }
+.tile__label {
+  font-size: clamp(14px, 3.5vmin, 22px);
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Each tile gets its own happy colour. */
+.tile--1 { background: #ff6b6b; }
+.tile--2 { background: #4ecdc4; }
+.tile--3 { background: #5567ff; }
+.tile--4 { background: #2bb673; }
+.tile--5 { background: #c44dff; }
+.tile--6 { background: #ff5fa2; }
+
+/* Small, low-key "i" for grown-ups, top-right of the home screen. Kept
+   subtle (semi-transparent, small) so it doesn't draw a toddler's eye. */
+.home__info {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 16px);
+  right: max(env(safe-area-inset-right), 16px);
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.home__info:active { transform: scale(0.92); }
+
+/* =========================================================================
+   About overlay (the "i" info button)
+   ========================================================================= */
+.info-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: max(env(safe-area-inset-top), 24px) 24px
+           max(env(safe-area-inset-bottom), 24px) 24px;
+}
+
+.info-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  color: #2b2d42;
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: hugo-card-in 0.3s ease-out;
+}
+
+@keyframes hugo-card-in {
+  0%   { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.info-card__title {
+  font-size: clamp(24px, 6vmin, 30px);
+  margin-bottom: 14px;
+}
+
+.info-card__text {
+  font-size: clamp(15px, 4vmin, 18px);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.info-card__text:last-child { margin-bottom: 0; }
+
+/* Round ✕ in the card's top-right corner. */
+.info-card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: #2b2d42;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.info-card__close:active { transform: scale(0.92); }
+
+/* =========================================================================
+   Shared game chrome
+   ========================================================================= */
+.game {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Background SVG/gradient layer sits behind all play elements. */
+.game__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Big, always-reachable Home button (top-left, clear of the notch). */
+.home-btn {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 10px);
+  left: max(env(safe-area-inset-left), 10px);
+  z-index: 50;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 32px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.15); }
+
+/* A generic large character (emoji) used by several games. */
+.critter {
+  position: absolute;
+  z-index: 10;
+  font-size: clamp(72px, 28vmin, 220px);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  /* Center the emoji on its (x, y) coordinate. */
+  transform: translate(-50%, -50%);
+  will-change: transform, left, top;
+}
+
+/* One big round button, dead-centre (Just a Button). Colour is set inline by
+   the game's palette cycle. translate(-50%, -50%) so the shared is-bouncing
+   squash animation composes correctly on top of the centring. */
+.big-button {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(60vmin, 360px);
+  height: min(60vmin, 360px);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.18), 0 18px 32px rgba(0, 0, 0, 0.18);
+  will-change: transform;
+}
+.big-button:active {
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18), 0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================================================
+   Shared animations
+   ========================================================================= */
+
+/* Squash-and-stretch bounce when a character is tapped. */
+@keyframes hugo-bounce {
+  0%   { transform: translate(-50%, -50%) scale(1, 1); }
+  30%  { transform: translate(-50%, -50%) scale(1.25, 0.8); }
+  60%  { transform: translate(-50%, -50%) scale(0.85, 1.2); }
+  100% { transform: translate(-50%, -50%) scale(1, 1); }
+}
+.is-bouncing { animation: hugo-bounce 0.45s ease-out; }
+
+/* Quick wiggle for grid cards (Animal Sounds). */
+@keyframes hugo-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%      { transform: rotate(-8deg) scale(1.08); }
+  75%      { transform: rotate(8deg) scale(1.08); }
+}
+.is-wiggling { animation: hugo-wiggle 0.4s ease-in-out; }
+
+/*
+  Continuous gentle idle wiggle + bob, so a character feels alive between taps.
+  Applied to an INNER element so its rotate/translate composes on top of the
+  outer element's positioning + one-shot bounce (which use translate(-50%,-50%)).
+*/
+@keyframes hugo-idle {
+  0%   { transform: rotate(-5deg) translateY(2px); }
+  50%  { transform: rotate(5deg) translateY(-8px); }
+  100% { transform: rotate(-5deg) translateY(2px); }
+}
+.is-idle {
+  display: inline-block;
+  line-height: 1;
+  animation: hugo-idle 1.2s ease-in-out infinite;
+}
+
+/* Sparkle star burst spawned at the tap point. */
+.sparkle {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: hugo-sparkle 0.6s ease-out forwards;
+}
+@keyframes hugo-sparkle {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6) rotate(90deg); }
+}
+
+/* Pop (scale up + fade) used by bubbles and balloons. */
+@keyframes hugo-pop {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); }
+}
+.is-popping { animation: hugo-pop 0.3s ease-out forwards; }
+
+/* Gentle entrance pop for revealed animals (Peekaboo / Bubble Pop). */
+@keyframes hugo-reveal {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  60%  { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.is-revealing { animation: hugo-reveal 0.5s ease-out forwards; }
+
+/* =========================================================================
+   Score display (Balloon Chase) — a row of stars, no numerals needed.
+   ========================================================================= */
+.score {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 12px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  text-align: center;
+  font-size: clamp(24px, 6vmin, 40px);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 80px; /* keep clear of the home button */
+}
+
+/* Little "pop in" when a new star is earned. */
+@keyframes hugo-star-in {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+.score__star { display: inline-block; animation: hugo-star-in 0.35s ease-out; }
+
+/* =========================================================================
+   Numeric score counter (Bubble Pop) — a rounded pill, top-right so it
+   stays clear of the top-left Home button.
+   ========================================================================= */
+.counter {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 12px);
+  right: max(env(safe-area-inset-right), 12px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2b2d42;
+  font-size: clamp(22px, 5.5vmin, 36px);
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+/* The number bumps up when the score increases. */
+@keyframes hugo-count-bump {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+.counter__num { display: inline-block; min-width: 1ch; text-align: center; }
+.counter__num.is-bumping { animation: hugo-count-bump 0.25s ease-out; }
+
+/* =========================================================================
+   Milestone celebration (Bubble Pop reaches 1000) — confetti shower, a big
+   counter pulse, and an ascending chime (sound handled in JS). The overlay
+   never blocks taps, so the game keeps playing underneath.
+   ========================================================================= */
+.celebrate-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;          /* above the counter (50), but pointer-transparent */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* A single falling confetti piece. left / drift / timing are set inline. */
+.confetti {
+  position: absolute;
+  top: -8%;
+  font-size: clamp(28px, 6vmin, 48px);
+  line-height: 1;
+  will-change: transform, opacity;
+  animation-name: hugo-confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes hugo-confetti-fall {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 0), 112vh) rotate(720deg); }
+}
+
+/* The whole counter pill swells when the milestone lands. */
+@keyframes hugo-celebrate-pulse {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.6); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.counter.is-celebrating { animation: hugo-celebrate-pulse 0.6s ease-out; }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    Lock the viewport so toddlers can't pinch-zoom or scroll the page around.
+    viewport-fit=cover lets us paint into the iPhone notch / home-bar safe areas.
+  -->
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#ffd23f" />
+  <title>Hugo's Taps</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- The single container every screen (home + games) renders into. -->
+  <div id="app"></div>
+
+  <!--
+    Classic <script> tags (no ES modules) so the app runs by simply opening
+    index.html from the file system. Order matters: shared foundation first,
+    then games, then screens (the router), then the bootstrap at the end.
+  -->
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/games/animalTap.js"></script>
+  <script src="js/games/animalSounds.js"></script>
+  <script src="js/games/bubblePop.js"></script>
+  <script src="js/games/peekaboo.js"></script>
+  <script src="js/games/balloonChase.js"></script>
+  <script src="js/games/justButton.js"></script>
+  <script src="js/screens.js"></script>
+  <script>
+    // Boot the app once everything is parsed.
+    window.addEventListener('DOMContentLoaded', function () {
+      Hugo.screens.init(document.getElementById('app'));
+    });
+  </script>
+</body>
+</html>

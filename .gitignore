@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+ios/App/build/
+DerivedData/
+*.xcuserstate
+
+# Capacitor-generated web assets — regenerate with `npx cap sync`
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+
+# Local tooling / editor config
+.claude/
+.vscode/
+.idea/
+
+# macOS
+.DS_Store

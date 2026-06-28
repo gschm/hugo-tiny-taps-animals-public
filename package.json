@@ -1,0 +1,22 @@
+{
+  "name": "hugo-tiny-taps-animals",
+  "version": "1.0.0",
+  "description": "A tiny, full-screen, **touch-first toy for toddlers** (~1–2 years). Six simple tap-and-react mini-games with bright colours, big targets, instant visual + audio feedback, and **no reading, accounts, ads, or purchases**.",
+  "main": "index.js",
+  "scripts": {
+    "serve": "npx http-server www -p 8080 -c-1",
+    "copy": "cap copy",
+    "sync": "cap sync ios",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/core": "^8.4.0",
+    "@capacitor/ios": "^8.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.0"
+  }
+}
